@@ -1,0 +1,50 @@
+/* Custom Accessibility & UI Overrides */
+
+/* Suporte de Zoom Global para todos os elementos */
+:root {
+    --global-zoom: 1;
+}
+
+#app-body {
+    zoom: var(--global-zoom);
+    -moz-transform: scale(var(--global-zoom));
+    -moz-transform-origin: 0 0;
+}
+
+/* Modo Alto Contraste */
+.high-contrast {
+    filter: invert(1) hue-rotate(180deg);
+    background-color: #000 !important;
+}
+
+.high-contrast img, 
+.high-contrast video, 
+.high-contrast iframe {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Destaque visual quando o Leitor de Tela Sintetizador de Voz está ativo */
+.screen-reader-highlight {
+    outline: 2px solid #FF6B00 !important;
+    outline-offset: 2px !important;
+    background-color: rgba(255, 107, 0, 0.1) !important;
+    cursor: pointer !important;
+}
+
+/* Animações e Janela de Libras */
+.libras-window {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes pulse-border {
+    0%, 100% { 
+        border-color: #0054A6; 
+    }
+    50% { 
+        border-color: #FF6B00; 
+    }
+}
+
+.active-libras {
+    animation: pulse-border 2s infinite;
+}
